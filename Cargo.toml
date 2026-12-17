@@ -1,0 +1,20 @@
+[package]
+name = "relay"
+description = "Relay: a visualizer plugin of Music"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+# `cdylib` is the WebAssembly module. `rlib` lets the tests and the preview run the same code with no WebAssembly.
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+music-vis = { path = "../Music/plugins/sdk" }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
